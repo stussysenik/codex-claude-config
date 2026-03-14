@@ -1,0 +1,24 @@
+{
+  "name": "codex-claude-config",
+  "version": "0.0.0-private",
+  "private": true,
+  "description": "Versioned Codex and Claude Code config templates with vendored skills",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stussysenik/codex-claude-config.git"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "lint:md": "markdownlint-cli2 \"**/*.md\" \"#node_modules\"",
+    "format:check": "prettier --check .",
+    "validate:configs": "node scripts/validate-configs.mjs",
+    "precommit:check": "npm run lint:md && npm run format:check && npm run validate:configs"
+  },
+  "devDependencies": {
+    "@iarna/toml": "^2.2.5",
+    "husky": "^9.1.7",
+    "markdownlint-cli2": "^0.18.1",
+    "prettier": "^3.6.2",
+    "yaml": "^2.8.1"
+  }
+}
